@@ -1,4 +1,4 @@
-/* PVTK Web 3D v8 Data Patcher — Bersihkan Cache Lama & Unduh 100% Paket Data APK (.pvpk) */
+/* PVTK Web 3D v10 Data Patcher — Bersihkan Cache Lama & Unduh 100% Paket Data APK (.pvpk) */
 (function () {
   const BASE = (window.PVTK_ASSET_BASE || "./").replace(/\/?$/, "/");
   const VER_KEY = "pvtk_downloaded_pack_ver";
@@ -15,7 +15,7 @@
     ].join("");
     el.innerHTML = `
       <div style="width:100%;max-width:420px;background:rgba(10,14,24,.93);border:2px solid #d4a74a;border-radius:12px;padding:15px 16px;box-shadow:0 12px 34px rgba(0,0,0,.9)">
-        <div style="font-weight:900;font-size:15px;color:#ffd25a;margin-bottom:4px">PVTK Web 3D v8 — Unduh Data APK</div>
+        <div style="font-weight:900;font-size:15px;color:#ffd25a;margin-bottom:4px">PVTK Web 3D v10 — Unduh Data APK</div>
         <div id="pk-status" style="font-size:12px;color:#cfe2ff;margin-bottom:8px">${manifest.total_packs} Paket (.pvpk) • ${manifest.total_files} File Aset APK (${fmtMB(manifest.total_bytes)})</div>
         <div style="height:14px;background:#161c2b;border:1.5px solid #c9a24b;border-radius:7px;overflow:hidden;margin-bottom:6px">
           <div id="pk-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#d49818,#ffe169);transition:width .15s"></div>
@@ -82,7 +82,7 @@
 
   function loadGame3D() {
     const s = document.createElement("script");
-    s.src = `${BASE}game3d.js?v=8`;
+    s.src = `${BASE}game3d.js?v=10`;
     document.body.appendChild(s);
   }
 
