@@ -6,11 +6,14 @@
 <meta name="theme-color" content="#0e131f">
 <title>PVTK Web Private Server — GiiNG</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="pvtk-app"></div>
-<script>window.PVTK_ASSET_BASE='./';if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
-<script src="game.js"></script>
+<script>
+  window.PVTK_ASSET_BASE='./';
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=2').catch(()=>{});
+</script>
+<script src="game.js?v=2"></script>
 </body>
 </html>
