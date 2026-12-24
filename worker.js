@@ -8,14 +8,42 @@ const ALLOWED_HOSTS = new Set([
   "localhost",
 ]);
 
+const PUBLIC_ALLOW_PREFIX = [
+  "/assets/tiles/",
+  "/assets/common/",
+  "/assets/ani/",
+  "/assets/ani_packs/",
+  "/assets/audio/",
+  "/assets/logo/",
+  "/assets/res/",
+  "/assets/meta/",
+  "/assets/data/",
+];
+
+const PUBLIC_ALLOW_EXACT = new Set([
+  "/",
+  "/index.html",
+  "/game.js",
+  "/style.css",
+  "/manifest.json",
+  "/sw.js",
+  "/preview.html",
+  "/preview_all.html",
+]);
+
 const BLOCKED_PATTERNS = [
   /\.\./,
+  /%2e%2e/i,
   /\.py$/i,
+  /\.log$/i,
   /\.env/i,
   /wrangler\.json/i,
   /worker\.js$/i,
   /\.git/i,
-  /\/security_logs/i,
+  /security_logs/i,
+  /structure_audit\.json$/i,
+  /ota_url\.txt$/i,
+  /report_url\.txt$/i,
 ];
 
 const ipHits = new Map();
@@ -31,7 +59,12 @@ function hostAllowed(urlStr) {
   }
 }
 
-function checkRateLimit(ip, limit = 180, windowMs = 60000) {
+function pathAllowed(path) {
+  if (PUBLIC_ALLOW_EXACT.has(path)) return true;
+  return PUBLIC_ALLOW_PREFIX.some((p) => path.startsWith(p));
+}
+
+function checkRateLimit(ip, limit = 240, windowMs = 60000) {
   const now = Date.now();
   const rec = ipHits.get(ip) || { count: 0, start: now };
   if (now - rec.start > windowMs) {
@@ -44,7 +77,7 @@ function checkRateLimit(ip, limit = 180, windowMs = 60000) {
   return rec.count <= limit;
 }
 
-async function signToken(secret, payload) {
+async function signHmac(secret, payload) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey(
     "raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
@@ -61,30 +94,26 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const referer = request.headers.get("Referer") || "";
 
-    // 1. Blokir path sensitif & path traversal
+    if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "OPTIONS") {
+      return new Response("Method Not Allowed", { status: 405 });
+    }
     if (BLOCKED_PATTERNS.some((rx) => rx.test(path))) {
       return new Response("Forbidden", { status: 403 });
     }
-
-    // 2. Rate limiting per IP
     if (!checkRateLimit(ip)) {
       return new Response("Too Many Requests", { status: 429 });
     }
-
-    // 3. Validasi Origin & Anti-Hotlink Referer untuk aset game
     if (origin && !hostAllowed(origin)) {
       return new Response("Origin Denied", { status: 403 });
     }
     if (path.startsWith("/assets/") && referer && !hostAllowed(referer)) {
-      return new Response("Asset Hotlink Denied", { status: 403 });
+      return new Response("Hotlink Denied", { status: 403 });
     }
 
-    // 4. Endpoint sesi bertanda tangan HMAC untuk koneksi klien
     if (path === "/api/session") {
-      const secret = env.GAME_SECRET || "pvtk-giing-local-secret-change-in-cf";
+      const secret = env.GAME_SECRET || "pvtk-giing-edge-secret-set-in-cf-dashboard";
       const ts = Math.floor(Date.now() / 1000);
-      const data = `${ip}:${ts}`;
-      const sig = await signToken(secret, data);
+      const sig = await signHmac(secret, `${ip}:${ts}`);
       return new Response(JSON.stringify({ ok: true, ts, token: `${ts}.${sig.slice(0, 32)}` }), {
         headers: {
           "Content-Type": "application/json",
@@ -94,7 +123,10 @@ export default {
       });
     }
 
-    // 5. Layani file statis + pasang Security Headers ketat
+    if (!pathAllowed(path)) {
+      return new Response("Not Found", { status: 404 });
+    }
+
     const resp = await env.ASSETS.fetch(request);
     const headers = new Headers(resp.headers);
     headers.set("X-Content-Type-Options", "nosniff");

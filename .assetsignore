@@ -8,3 +8,7 @@ security_logs
 README.md
 *.py
 *.log
+assets/data/structure_audit.json
+assets/data/db/accounts.json
+assets/data/db/security_audit_log.json
+assets/data/db/sqlite_sequence.json
