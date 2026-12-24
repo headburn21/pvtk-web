@@ -1,0 +1,9 @@
+{
+  "name": "PVTK Web Private Server",
+  "short_name": "PVTK Web",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f19",
+  "theme_color": "#0e131f"
+}
