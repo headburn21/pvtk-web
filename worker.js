@@ -25,6 +25,8 @@ const PUBLIC_ALLOW_EXACT = new Set([
   "/",
   "/index.html",
   "/game.js",
+  "/game3d.js",
+  "/three.min.js",
   "/patcher.js",
   "/style.css",
   "/manifest.json",
