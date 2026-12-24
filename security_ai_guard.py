@@ -296,8 +296,9 @@ if __name__ == "__main__":
     print(f"[SECURITY AI v2] Aktif di http://{HOST}:{PORT}")
     print(f"[DASHBOARD]      http://{HOST}:{PORT}/security-ai?key={SECRETS['admin_key']}")
     print(f"[INTEGRITAS]     Memantau {len(AI.baseline)} file inti...")
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer((HOST, PORT), GuardHandler) as httpd:
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+socketserver.ThreadingTCPServer.daemon_threads = True
+    with socketserver.ThreadingTCPServer((HOST, PORT), GuardHandler) as httpd:
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

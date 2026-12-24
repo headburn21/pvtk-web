@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVTK Real Sprite Inspector</title>
+<style>
+body{margin:8px;background:#141824;color:#fff;font:11px system-ui,sans-serif}
+h2{color:#ffd25a;border-bottom:1px solid #334;margin:14px 0 6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.c{background:#202738;border:1px solid #3a4560;border-radius:6px;padding:4px;text-align:center}
+.c img,.c canvas{max-width:64px;max-height:64px;image-rendering:pixelated;background:repeating-conic-gradient(#444 0 25%,#262626 0 50%) 50%/8px 8px}
+.n{font-size:9px;color:#8ef;margin-top:2px;word-break:break-all}
+</style></head><body>
+<h2>1. Potongan Asli common/206.png (.fr)</h2><div class="g" id="g206"></div>
+<h2>2. Sisa common/*.png (urutan 81-144)</h2><div class="g" id="gcom"></div>
+<h2>3. Sampel 27 Folder ani_packs (1-3 gambar per folder)</h2><div class="g" id="gpack"></div>
+<script>
+Promise.all([
+  fetch("./assets/data/asset_manifest.json").then(r=>r.json()),
+  fetch("./assets/data/frames_index.json").then(r=>r.json())
+]).then(([M, F])=>{
+  // Render potongan atlas 206.png berdasarkan common/206.fr
+  const im = new Image();
+  im.onload = () => {
+    const g = document.getElementById("g206");
+    (F.common["206"] || []).forEach(f => {
+      const d = document.createElement("div"); d.className = "c";
+      const cv = document.createElement("canvas"); cv.width = Math.max(1, f.w); cv.height = Math.max(1, f.h);
+      const cx = cv.getContext("2d"); cx.imageSmoothingEnabled = false;
+      cx.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+      d.appendChild(cv);
+      d.insertAdjacentHTML("beforeend", `<div class="n">id:${f.id}<br>${f.w}x${f.h}</div>`);
+      g.appendChild(d);
+    });
+  };
+  im.src = "./assets/common/206.png";
+
+  const gcom = document.getElementById("gcom");
+  M.common.slice(80).forEach(x => {
+    gcom.insertAdjacentHTML("beforeend", `<div class="c"><img loading="lazy" src="./${x.file}"><div class="n">${x.name}<br>${x.w}x${x.h}</div></div>`);
+  });
+
+  const gpack = document.getElementById("gpack");
+  Object.entries(M.ani_packs).sort().forEach(([k, arr]) => {
+    arr.slice(0, 3).forEach((it, idx) => {
+      gpack.insertAdjacentHTML("beforeend", `<div class="c"><img loading="lazy" src="./${it.file}"><div class="n">pack ${k}/${idx}<br>${it.w}x${it.h}</div></div>`);
+    });
+  });
+});
+</script></body></html>

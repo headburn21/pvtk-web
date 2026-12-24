@@ -9,6 +9,7 @@ const ALLOWED_HOSTS = new Set([
 ]);
 
 const PUBLIC_ALLOW_PREFIX = [
+  "/assets/packs/",
   "/assets/tiles/",
   "/assets/common/",
   "/assets/ani/",
@@ -24,6 +25,7 @@ const PUBLIC_ALLOW_EXACT = new Set([
   "/",
   "/index.html",
   "/game.js",
+  "/patcher.js",
   "/style.css",
   "/manifest.json",
   "/sw.js",

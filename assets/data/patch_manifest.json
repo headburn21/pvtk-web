@@ -1,0 +1,50 @@
+{
+  "version": "981c05e3173c",
+  "total_packs": 6,
+  "total_files": 3304,
+  "total_bytes": 30659080,
+  "packs": [
+    {
+      "name": "ui",
+      "url": "assets/packs/ui.pvpk",
+      "files": 215,
+      "bytes": 5482459,
+      "sha": "9d23344a45d5549f"
+    },
+    {
+      "name": "tiles",
+      "url": "assets/packs/tiles.pvpk",
+      "files": 645,
+      "bytes": 573702,
+      "sha": "c69f40f8b378b6f2"
+    },
+    {
+      "name": "sprites_p1",
+      "url": "assets/packs/sprites_p1.pvpk",
+      "files": 296,
+      "bytes": 8382400,
+      "sha": "025f3a6b66963e2c"
+    },
+    {
+      "name": "sprites_p2",
+      "url": "assets/packs/sprites_p2.pvpk",
+      "files": 914,
+      "bytes": 6877167,
+      "sha": "0a670c178224d075"
+    },
+    {
+      "name": "data",
+      "url": "assets/packs/data.pvpk",
+      "files": 1104,
+      "bytes": 6662186,
+      "sha": "9fd65174c96650ff"
+    },
+    {
+      "name": "audio",
+      "url": "assets/packs/audio.pvpk",
+      "files": 130,
+      "bytes": 2681166,
+      "sha": "e3c1355f6e4c2068"
+    }
+  ]
+}
