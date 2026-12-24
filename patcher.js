@@ -82,7 +82,7 @@
 
   function loadGame3D() {
     const s = document.createElement("script");
-    s.src = `${BASE}game3d.js?v=5`;
+    s.src = `${BASE}game3d.js?v=5b`;
     document.body.appendChild(s);
   }
 

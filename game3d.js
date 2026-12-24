@@ -393,6 +393,21 @@
       const st = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.24, 12), new THREE.MeshStandardMaterial({ color: 0xd9b86c })); st.position.set(0, 1.7, 0); g.add(st);
     } else if (opts.hat === "helm") {
       const hm = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.34, 6), trimMat); hm.position.set(0, 1.74, 0); g.add(hm);
+    } else if (opts.hat === "wizard") {
+      const wMat = new THREE.MeshStandardMaterial({ color: opts.hatColor || 0x451b6b, roughness: 0.55 });
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.05, 12), wMat); brim.position.set(0, 1.63, 0);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.58, 10), wMat); cone.position.set(0, 1.92, -0.02); cone.rotation.x = -0.15;
+      g.add(brim, cone);
+    } else if (opts.hat === "hood") {
+      const hd = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.46, 0.46), armorMat); hd.position.set(0, 1.46, -0.04); g.add(hd);
+    }
+    if (opts.beard) {
+      const bd = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.34, 6), new THREE.MeshStandardMaterial({ color: 0xf0f2f5 }));
+      bd.rotation.x = Math.PI; bd.position.set(0, 1.12, 0.22); g.add(bd);
+    }
+    if (opts.backpack) {
+      const bp = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.24), new THREE.MeshStandardMaterial({ color: 0x7c4e24 }));
+      bp.position.set(0, 0.92, -0.28); bp.castShadow = true; g.add(bp);
     }
 
     // Jubah belakang
@@ -735,14 +750,17 @@
       portalRings.push(ring1, ring2);
       return grp;
     }
-    // NPC Manusia 3D sesuai profesinya
-    let cfg = { armor: 0x8f3448, trim: 0xffcf4a, hat: "crown", cape: 0xa61c24, weapon: "staff" };
-    if (nm.includes("vũ khí") || nm.includes("blacksmith")) cfg = { armor: 0x593a24, trim: 0xb8bec9, weapon: "hammer" };
-    else if (n.type === 2) cfg = { armor: 0x1e8058, trim: 0xffd25a, hat: "straw" };
-    else if (n.type === 7 || nm.includes("sư phụ")) cfg = { armor: 0x2e458f, trim: 0x4affff, hat: "straw", cape: 0x1a2c66, weapon: "sword" };
-    else if (nm.includes("kho")) cfg = { armor: 0x6b4585, trim: 0xffd25a };
-    else if (nm.includes("vệ") || nm.includes("lính") || nm.includes("gác")) cfg = { armor: 0x3d4e6b, trim: 0xe0b548, hat: "helm", weapon: "spear", shield: true };
-    else if (nm.includes("pháp sư")) cfg = { armor: 0x4f1e6b, trim: 0xff7043, cape: 0x2b0a3d, weapon: "staff" };
+    // NPC Manusia 3D sesuai peran (Bahasa Indonesia)
+    let cfg = { armor: 0x9c2838, trim: 0xffcf4a, hat: "crown", cape: 0x8a1520, weapon: "staff" };
+    if (nm.includes("pandai besi") || nm.includes("senjata")) cfg = { armor: 0x593a24, trim: 0xc2c8d4, weapon: "hammer", backpack: true };
+    else if (nm.includes("misterius")) cfg = { armor: 0x3c1f5e, trim: 0xc47cff, hat: "wizard", hatColor: 0x2b1247, cape: 0x240f3b, weapon: "staff" };
+    else if (nm.includes("bekal") || nm.includes("barang") || nm.includes("pedagang") || n.type === 2) cfg = { armor: 0x1e8058, trim: 0xffd25a, hat: "straw", backpack: true };
+    else if (n.type === 7 || nm.includes("guru")) cfg = { armor: 0x27428f, trim: 0x4affff, hat: "straw", cape: 0x172961, weapon: "sword", beard: true };
+    else if (nm.includes("gudang")) cfg = { armor: 0x6b4585, trim: 0xffd25a, backpack: true };
+    else if (nm.includes("tetua")) cfg = { armor: 0xb88b4a, trim: 0xfff0c2, hair: 0xe8ecf2, beard: true, weapon: "staff" };
+    else if (nm.includes("hutan")) cfg = { armor: 0x2a6638, trim: 0x99d96b, hat: "hood", cape: 0x1e4a28, weapon: "spear" };
+    else if (nm.includes("pengawal") || nm.includes("prajurit")) cfg = { armor: 0x3d4e6b, trim: 0xe0b548, hat: "helm", weapon: "spear", shield: true };
+    else if (nm.includes("penyihir")) cfg = { armor: 0x4f1e6b, trim: 0xff7b47, hat: "wizard", hatColor: 0x3d145c, cape: 0x2b0a3d, weapon: "staff", beard: true };
 
     const rig = buildHumanoid3D(cfg);
     const pad = new THREE.Mesh(
