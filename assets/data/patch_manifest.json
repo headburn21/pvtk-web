@@ -1,8 +1,8 @@
 {
-  "version": "4edce6af4066",
+  "version": "493e54541b4b",
   "total_packs": 6,
-  "total_files": 3304,
-  "total_bytes": 30660163,
+  "total_files": 3305,
+  "total_bytes": 30668880,
   "packs": [
     {
       "name": "ui",
@@ -35,9 +35,9 @@
     {
       "name": "data",
       "url": "assets/packs/data.pvpk",
-      "files": 1104,
-      "bytes": 6663269,
-      "sha": "8a032fb34fa1bb2d"
+      "files": 1105,
+      "bytes": 6671986,
+      "sha": "154e74bfe174ef97"
     },
     {
       "name": "audio",

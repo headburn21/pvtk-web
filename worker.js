@@ -33,6 +33,7 @@ const PUBLIC_ALLOW_EXACT = new Set([
   "/sw.js",
   "/preview.html",
   "/preview_all.html",
+  "/npc_studio_3d.html",
   "/npc_blueprints.html",
 ]);
 

@@ -1,0 +1,50 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVTK SpriteCook 3D — Katalog Gambar & ID Seluruh NPC</title>
+<style>
+body{margin:0;background:#0e1320;color:#eef4ff;font:12px system-ui,sans-serif;padding:10px}
+h2{color:#ffd25a;border-bottom:1px solid #304060;padding-bottom:4px;margin:14px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:8px}
+.card{background:#182034;border:1.5px solid #354769;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#8ef}
+.badge{background:#2d3d61;border:1px solid #5976b0;border-radius:5px;padding:1px 5px;color:#ffd25a;font-weight:800}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:center}
+.box{background:repeating-conic-gradient(#2c354c 0 25%,#1b2234 0 50%) 50%/10px 10px;border-radius:6px;height:86px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.box img,.box canvas{max-width:100%;max-height:100%;object-fit:contain}
+.name{font-weight:800;font-size:12px;color:#fff}
+.meta{font-size:10px;color:#a5b8d8}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:7px}
+</style></head><body>
+<h2>1. Katalog 24 NPC Aktif — ID + Gambar APK (Kiri) + Warna SpriteCook 3D (Kanan)</h2>
+<div class="grid" id="npc-grid"></div>
+<h2>2. Seluruh Gambar Referensi Karakter/NPC di APK (common/)</h2>
+<div class="art-grid" id="art-grid"></div>
+<script>
+Promise.all([
+  fetch("./assets/data/npc_3d_registry.json").then(r=>r.json()),
+  fetch("./assets/data/sprites_compiled.json").then(r=>r.json()).catch(()=>null)
+]).then(([REG, SPR]) => {
+  const g = document.getElementById("npc-grid");
+  Object.values(REG.npcs).forEach(n => {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `
+      <div class="top"><span>ID <b>${n.key}</b></span><span class="badge">icon1: ${n.icon1}</span></div>
+      <div class="pair">
+        <div class="box"><img src="./${n.art}" loading="lazy" alt="${n.name}"></div>
+        <div class="box" style="background:radial-gradient(circle at 50% 35%,${n.armor},#121726);flex-direction:column;gap:4px">
+          <div style="width:26px;height:26px;border-radius:50%;background:${n.trim};border:2px solid #fff"></div>
+          <div style="font-size:9px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000">${n.role}</div>
+          <div style="font-size:8.5px;color:#9cf">FX: ${n.fx}</div>
+        </div>
+      </div>
+      <div class="name">${n.name}</div>
+      <div class="meta">Map ${n.map_id} • Type ${n.type} • SPR #${n.spr}</div>`;
+    g.appendChild(c);
+  });
+
+  const ag = document.getElementById("art-grid");
+  REG.common_arts.forEach(f => {
+    ag.insertAdjacentHTML("beforeend", `<div class="card"><div class="box" style="height:105px"><img src="./${f}" loading="lazy"></div><div class="meta" style="text-align:center">${f.split("/").pop()}</div></div>`);
+  });
+});
+</script></body></html>
